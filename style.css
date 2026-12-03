@@ -6,3 +6,6 @@
 
 /* Ribbon logo: explicit dimensions avoid layout shifts. */
 .brand-logo{display:block;width:84px;height:56px;object-fit:contain;flex-shrink:0}.footer-brand{display:flex;align-items:center;gap:12px}.footer-logo{width:63px;height:42px}@media(max-width:700px){.brand-logo{width:66px;height:44px}.footer-logo{width:57px;height:38px}}@media(max-width:380px){.brand-logo{width:54px;height:36px}}
+
+/* Match consultation wordmark color in both placements. */
+.brand > span:last-child,.footer-brand > span{color:var(--cyan)}

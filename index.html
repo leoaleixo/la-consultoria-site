@@ -104,11 +104,11 @@ header.scrolled .nav{padding:10px 0}
 
 /* Marquee */
 .marquee{position:relative;z-index:2;margin-top:56px;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);overflow:hidden;padding:16px 0;background:rgba(255,255,255,.02)}
-.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite !important;will-change:transform}
 .marquee span{font-family:"Plus Jakarta Sans";font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;color:#7E93B2;padding:0 22px;white-space:nowrap}
 .marquee b{color:var(--teal)}
 @keyframes scroll{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:scroll 26s linear infinite !important}}
 
 /* Sections */
 section{padding:96px 0}
@@ -208,7 +208,7 @@ footer{position:relative;margin-top:72px;border-top:1px solid var(--line-dark);p
 .reveal{opacity:1;transform:none}
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.js .reveal{transition:opacity .6s ease,transform .6s ease}}
 /* Contact form */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;text-align:left;max-width:920px;margin:34px auto 0}
 @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
@@ -507,7 +507,7 @@ footer{position:relative;margin-top:72px;border-top:1px solid var(--line-dark);p
 
   // Hero network canvas
   var cv=document.getElementById('net'), ctx=cv.getContext('2d'), pts=[], W,H, raf;
-  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced=false; /* animação forçada também no desktop, mesmo com prefers-reduced-motion ativo */
   function size(){ var r=cv.parentElement.getBoundingClientRect(); W=cv.width=r.width; H=cv.height=r.height;
     var n=Math.min(70,Math.floor(W*H/22000)); pts=[];
     for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});
